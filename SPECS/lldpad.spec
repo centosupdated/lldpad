@@ -3,13 +3,15 @@
 
 Name:               lldpad
 Version:            0.9.46
-Release:            4%{?dist}
+Release:            8%{?dist}
 Summary:            Intel LLDP Agent
 Group:              System Environment/Daemons
 License:            GPLv2
 URL:                http://open-lldp.org/
 Source0:            %{name}-%{version}.tar.gz
 Patch0:             %{name}-0.9.46-multiple-vm-support.patch
+Patch1:             %{name}-0.9.46-migrate-properly-with-vepa.patch
+Patch2:             %{name}-0.9.46-Ignore-supplied-PG-configuration-if-PG-is-being-disabled.patch
 Requires:           kernel >= 2.6.32
 BuildRequires:      automake autoconf libtool
 BuildRequires:      flex >= 2.5.33
@@ -43,6 +45,8 @@ that use %{name}.
 %prep
 %setup -q
 %patch0 -p1
+%patch1 -p1
+%patch2 -p1
 
 %build
 ./bootstrap.sh
@@ -104,6 +108,18 @@ fi
 %{_libdir}/liblldp_clif.so
 
 %changelog
+* Wed Mar 19 2014 Petr Šabata <contyk@redhat.com> - 0.9.46-8
+- Ignore supplied PG configuration if PG is being disabled (#1067261)
+
+* Tue Mar 18 2014 Petr Šabata <contyk@redhat.com> - 0.9.46-7
+- Migrate properly with VEPA (#1070725)
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.9.46-6
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.9.46-5
+- Mass rebuild 2013-12-27
+
 * Fri Nov 08 2013 Petr Šabata <contyk@redhat.com> - 0.9.46-4
 - Support multiple virtual machines again (#1020625)
 
