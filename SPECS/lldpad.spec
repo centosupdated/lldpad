@@ -3,7 +3,7 @@
 
 Name:               lldpad
 Version:            0.9.46
-Release:            8%{?dist}
+Release:            9%{?dist}
 Summary:            Intel LLDP Agent
 Group:              System Environment/Daemons
 License:            GPLv2
@@ -12,6 +12,8 @@ Source0:            %{name}-%{version}.tar.gz
 Patch0:             %{name}-0.9.46-multiple-vm-support.patch
 Patch1:             %{name}-0.9.46-migrate-properly-with-vepa.patch
 Patch2:             %{name}-0.9.46-Ignore-supplied-PG-configuration-if-PG-is-being-disabled.patch
+Patch3:             lldpad-do-not-require-active-TLVs-to-configure-attri.patch
+Patch4:             lldpad-correct-IEEE-DCBX-capabilities-check.patch
 Requires:           kernel >= 2.6.32
 BuildRequires:      automake autoconf libtool
 BuildRequires:      flex >= 2.5.33
@@ -47,6 +49,8 @@ that use %{name}.
 %patch0 -p1
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
+%patch4 -p1
 
 %build
 ./bootstrap.sh
@@ -108,6 +112,9 @@ fi
 %{_libdir}/liblldp_clif.so
 
 %changelog
+* Fri Jun 27 2014 Chris Leech <cleech@redhat.com> - 0.9.46-9
+- Fix IEEE mode DCBX (#1102886)
+
 * Wed Mar 19 2014 Petr Šabata <contyk@redhat.com> - 0.9.46-8
 - Ignore supplied PG configuration if PG is being disabled (#1067261)
 
