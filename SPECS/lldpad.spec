@@ -1,11 +1,11 @@
 # https://fedoraproject.org/wiki/Packaging:Guidelines#Compiler_flags
 %define _hardened_build 1
 
-%global checkout 986eb2e
+%global checkout 036e314
 
 Name:               lldpad
 Version:            1.0.1
-Release:            2.git%{checkout}%{?dist}
+Release:            3.git%{checkout}%{?dist}
 Summary:            Intel LLDP Agent
 Group:              System Environment/Daemons
 License:            GPLv2
@@ -35,8 +35,10 @@ Patch21:            open-lldp-v1.0.1-21-lldpad-Fix-DCBX-event-generation-from-ll
 Patch22:            open-lldp-v1.0.1-22-vdp-Fixed-the-memory-leak-for-modify-VSI-support-for.patch
 Patch23:            open-lldp-v1.0.1-23-lldp-make-TTL-TLV-configurable.patch
 Patch24:            open-lldp-v1.0.1-24-switch-from-sysv-to-posix-shared-memory-apis.patch
-Patch25:            open-lldp-v1.0.1-24-fix-build-warnings.patch
+Patch25:            open-lldp-v1.0.1-25-l2_linux_packet-correctly-process-return-value-of-ge.patch
+Patch26:            open-lldp-v1.0.1-26-lldpad-system-capability-incorrect-advertised-as-sta.patch
 # not upstream
+Patch27:            open-lldp-v1.0.1-27-fix-build-warnings.patch
 Patch99:            lldpad-0.9.46-Ignore-supplied-PG-configuration-if-PG-is-being-disabled.patch
 
 Requires:           kernel >= 2.6.32
@@ -130,6 +132,10 @@ fi
 %{_libdir}/liblldp_clif.so
 
 %changelog
+* Wed Jul 06 2016 Chris Leech <cleech@redhat.com> - 1.0.1-3.git036e314
+- 1273663 sync with upstream v1.0.1-26-g036e314
+  system capability incorrect advertised as station only
+
 * Wed Aug 12 2015 Chris Leech <cleech@redhat.com> - 1.0.1-2.git986eb2e
 - convert from sysv shm to posix, to allow selinux restorecon (#1080287)
 
