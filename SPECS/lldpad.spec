@@ -7,7 +7,7 @@
 
 Name:               lldpad
 Version:            1.0.1
-Release:            9.git%{checkout}%{?dist}
+Release:            13.git%{checkout}%{?dist}
 Summary:            Intel LLDP Agent
 Group:              System Environment/Daemons
 License:            GPLv2
@@ -40,6 +40,9 @@ Patch24:	open-lldp-v1.0.1-24-switch-from-sysv-to-posix-shared-memory-apis.patch
 Patch25:	open-lldp-v1.0.1-25-l2_linux_packet-correctly-process-return-value-of-ge.patch
 Patch26:	open-lldp-v1.0.1-26-lldpad-system-capability-incorrect-advertised-as-sta.patch
 Patch27:	open-lldp-v1.0.1-27-fix-build-warnings.patch
+Patch28:	open-lldp-v1.0.1-28-fix-oid-display.patch
+Patch29:	open-lldp-v1.0.1-29-memleak-on-received-TLVs.patch
+Patch30:	open-lldp-v1.0.1-30-support-DSCP-selectors.patch
 
 BuildRequires:      automake autoconf libtool
 BuildRequires:      flex >= 2.5.33
@@ -113,6 +116,18 @@ rm -f %{buildroot}%{_libdir}/liblldp_clif.la
 %{_libdir}/liblldp_clif.so
 
 %changelog
+* Tue Aug 13 2019 Aaron Conole <aconole@redhat.com> - 1.0.1-13.git036e314
+- After gating yml updates
+
+* Fri Jul 05 2019 Aaron Conole <aconole@redhat.com> - 1.0.1-12.git036e314
+- Add support for DSCP selectors in APP TLVs (#1704660)
+
+* Fri Jul 05 2019 Aaron Conole <aconole@redhat.com> - 1.0.1-11.git036e314
+- Fix memleak on TLV reception (#1727326)
+
+* Fri Jul 05 2019 Aaron Conole <aconole@redhat.com> - 1.0.1-10.git036e314
+- Fix the OID display (#1614933)
+
 * Thu Feb 08 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.1-9.git036e314
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
