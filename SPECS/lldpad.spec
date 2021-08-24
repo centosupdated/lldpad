@@ -7,7 +7,7 @@
 
 Name:               lldpad
 Version:            1.0.1
-Release:            14.git%{checkout}%{?dist}
+Release:            16.git%{checkout}%{?dist}
 Summary:            Intel LLDP Agent
 Group:              System Environment/Daemons
 License:            GPLv2
@@ -43,6 +43,7 @@ Patch27:	open-lldp-v1.0.1-27-fix-build-warnings.patch
 Patch28:	open-lldp-v1.0.1-28-fix-oid-display.patch
 Patch29:	open-lldp-v1.0.1-29-memleak-on-received-TLVs.patch
 Patch30:	open-lldp-v1.0.1-30-support-DSCP-selectors.patch
+Patch31:	open-lldp-v1.0.1-31-Rebase-to-open-lldp-branch-1.1.0.patch
 
 BuildRequires:      automake autoconf libtool
 BuildRequires:      flex >= 2.5.33
@@ -116,6 +117,12 @@ rm -f %{buildroot}%{_libdir}/liblldp_clif.la
 %{_libdir}/liblldp_clif.so
 
 %changelog
+* Wed Aug 04 2021 Aaron Conole <aconole@redhat.com> - 1.0.1-16.git036e314
+- Update the changelog
+
+* Wed Aug 04 2021 Aaron Conole <aconole@redhat.com> - 1.0.1-15.git036e314
+- Fix the branch compatibility
+
 * Wed Jun 09 2021 Aaron Conole <aconole@redhat.com> - 1.0.1-14.git036e314
 - Update to branch-1.1 compatibility
 - Fixes to avoid assert in the agent state machine
