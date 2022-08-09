@@ -5,7 +5,7 @@
 
 Name:               lldpad
 Version:            1.0.1
-Release:            5.git%{checkout}%{?dist}
+Release:            7.git%{checkout}%{?dist}
 Summary:            Intel LLDP Agent
 Group:              System Environment/Daemons
 License:            GPLv2
@@ -42,6 +42,9 @@ Patch27:            open-lldp-v1.0.1-27-fix-build-warnings.patch
 Patch99:            lldpad-0.9.46-Ignore-supplied-PG-configuration-if-PG-is-being-disabled.patch
 Patch100:           open-lldp-v1.0.1-28-fix-oid-display.patch
 Patch101:           0001-memleak-on-received-TLVs-from-modules.patch
+Patch102:           0001-lldp_util-allow-for-null-ifa_addr-element.patch
+Patch103:           0001-ecp-allow-for-failure-to-create.patch
+Patch104:           0001-l2_packet-Guard-ETH_P_LLDP-define.patch
 
 Requires:           kernel >= 2.6.32
 BuildRequires:      automake autoconf libtool
@@ -134,6 +137,13 @@ fi
 %{_libdir}/liblldp_clif.so
 
 %changelog
+* Tue Jul 05 2022 Aaron Conole <aconole@redhat.com> - 1.0.1-7.git036e314
+- Fix compiler guard
+
+* Fri Sep 06 2019 Aaron Conole <aconole@redhat.com> - 1.0.1-6.git036e314
+- Fix lldpad dereference NULL (#1513337)
+- Fix ecp22_start() failure to create object (#1510945)
+
 * Tue Feb 26 2019 Aaron Conole <aconole@redhat.com> - 1.0.1-5.git036e314
 - Fix memory leak on TLV reception (#1196320)
 
