@@ -7,7 +7,7 @@
 
 Name:               lldpad
 Version:            1.0.1
-Release:            16.git%{checkout}%{?dist}
+Release:            17.git%{checkout}%{?dist}
 Summary:            Intel LLDP Agent
 Group:              System Environment/Daemons
 License:            GPLv2
@@ -44,6 +44,15 @@ Patch28:	open-lldp-v1.0.1-28-fix-oid-display.patch
 Patch29:	open-lldp-v1.0.1-29-memleak-on-received-TLVs.patch
 Patch30:	open-lldp-v1.0.1-30-support-DSCP-selectors.patch
 Patch31:	open-lldp-v1.0.1-31-Rebase-to-open-lldp-branch-1.1.0.patch
+
+Patch32:	0001-vdp22-convert-command-parsing-to-null-term.patch
+Patch33:	0002-macvtap-fix-error-condition.patch
+Patch34:	0003-8021qaz-squelch-initialization-errors.patch
+Patch35:	0004-8021Qaz-check-for-rx-block-validity.patch
+Patch36:	0005-basman-use-return-address-when-pulling-address.patch
+Patch37:	0006-agent-reset-frame-status-on-message-delete.patch
+Patch38:	0007-Avoiding-null-pointer-dereference.patch
+Patch39:	0008-Revert-Use-interface-index-instead-of-name-in-libcon.patch
 
 BuildRequires:      automake autoconf libtool
 BuildRequires:      flex >= 2.5.33
@@ -117,6 +126,9 @@ rm -f %{buildroot}%{_libdir}/liblldp_clif.la
 %{_libdir}/liblldp_clif.so
 
 %changelog
+* Tue Jun 21 2022 Aaron Conole <aconole@redhat.com> - 1.0.1-17.git036e314
+- Update to the latest branch-1.1, which includes config file fixes (#1997064)
+
 * Wed Aug 04 2021 Aaron Conole <aconole@redhat.com> - 1.0.1-16.git036e314
 - Update the changelog
 
