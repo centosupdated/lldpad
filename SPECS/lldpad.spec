@@ -7,7 +7,7 @@
 
 Name:               lldpad
 Version:            1.0.1
-Release:            17.git%{checkout}%{?dist}
+Release:            19.git%{checkout}%{?dist}
 Summary:            Intel LLDP Agent
 Group:              System Environment/Daemons
 License:            GPLv2
@@ -55,13 +55,16 @@ Patch38:	0007-Avoiding-null-pointer-dereference.patch
 Patch39:	0008-Revert-Use-interface-index-instead-of-name-in-libcon.patch
 
 BuildRequires:      automake autoconf libtool
-BuildRequires:      flex >= 2.5.33
-BuildRequires:      kernel-headers >= 2.6.32
-BuildRequires:      libconfig-devel >= 1.3.2
+BuildRequires:      flex
+BuildRequires:      kernel-headers
+BuildRequires:      libconfig-devel
 BuildRequires:      libnl3-devel
 BuildRequires:      readline-devel
 BuildRequires:      systemd
 Requires:           readline
+Requires:           libconfig
+Requires:           libnl3
+
 
 Requires(post):     systemd
 Requires(preun):    systemd
@@ -126,6 +129,12 @@ rm -f %{buildroot}%{_libdir}/liblldp_clif.la
 %{_libdir}/liblldp_clif.so
 
 %changelog
+* Fri Aug 26 2022 Aaron Conole <aconole@redhat.com> - 1.0.1-19.git036e314
+- Update changelog (#1997064)
+
+* Fri Aug 26 2022 Aaron Conole <aconole@redhat.com> - 1.0.1-18.git036e314
+- Fix dependency specification (#1997064)
+
 * Tue Jun 21 2022 Aaron Conole <aconole@redhat.com> - 1.0.1-17.git036e314
 - Update to the latest branch-1.1, which includes config file fixes (#1997064)
 
