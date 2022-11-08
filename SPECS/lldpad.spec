@@ -7,7 +7,7 @@
 
 Name:               lldpad
 Version:            1.0.1
-Release:            16.git%{checkout}%{?dist}
+Release:            19.git%{checkout}%{?dist}
 Summary:            Intel LLDP Agent
 Group:              System Environment/Daemons
 License:            GPLv2
@@ -45,14 +45,26 @@ Patch29:	open-lldp-v1.0.1-29-memleak-on-received-TLVs.patch
 Patch30:	open-lldp-v1.0.1-30-support-DSCP-selectors.patch
 Patch31:	open-lldp-v1.0.1-31-Rebase-to-open-lldp-branch-1.1.0.patch
 
+Patch32:	0001-vdp22-convert-command-parsing-to-null-term.patch
+Patch33:	0002-macvtap-fix-error-condition.patch
+Patch34:	0003-8021qaz-squelch-initialization-errors.patch
+Patch35:	0004-8021Qaz-check-for-rx-block-validity.patch
+Patch36:	0005-basman-use-return-address-when-pulling-address.patch
+Patch37:	0006-agent-reset-frame-status-on-message-delete.patch
+Patch38:	0007-Avoiding-null-pointer-dereference.patch
+Patch39:	0008-Revert-Use-interface-index-instead-of-name-in-libcon.patch
+
 BuildRequires:      automake autoconf libtool
-BuildRequires:      flex >= 2.5.33
-BuildRequires:      kernel-headers >= 2.6.32
-BuildRequires:      libconfig-devel >= 1.3.2
+BuildRequires:      flex
+BuildRequires:      kernel-headers
+BuildRequires:      libconfig-devel
 BuildRequires:      libnl3-devel
 BuildRequires:      readline-devel
 BuildRequires:      systemd
 Requires:           readline
+Requires:           libconfig
+Requires:           libnl3
+
 
 Requires(post):     systemd
 Requires(preun):    systemd
@@ -117,6 +129,15 @@ rm -f %{buildroot}%{_libdir}/liblldp_clif.la
 %{_libdir}/liblldp_clif.so
 
 %changelog
+* Fri Aug 26 2022 Aaron Conole <aconole@redhat.com> - 1.0.1-19.git036e314
+- Update changelog (#1997064)
+
+* Fri Aug 26 2022 Aaron Conole <aconole@redhat.com> - 1.0.1-18.git036e314
+- Fix dependency specification (#1997064)
+
+* Tue Jun 21 2022 Aaron Conole <aconole@redhat.com> - 1.0.1-17.git036e314
+- Update to the latest branch-1.1, which includes config file fixes (#1997064)
+
 * Wed Aug 04 2021 Aaron Conole <aconole@redhat.com> - 1.0.1-16.git036e314
 - Update the changelog
 
